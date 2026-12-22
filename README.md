@@ -43,7 +43,7 @@ Then run `/mcp` inside Claude Code to complete the OAuth flow and confirm the co
 - **Analytics that say what they counted.** P&L, sales trends, customer churn, stock movement and anomaly detection — using Priority's own revenue arithmetic. Every total states what it includes and what time its data is from, and a partial answer is marked partial.
 - **Writes that check twice.** Orders, invoices, customers and remarks can be created and updated, and in a conversation every operation is shown for approval first. Before an update the server checks nobody changed the record since the preview, and after creating an order it reads the lines back. No tool in the catalog removes Priority data. Write operations are a paid add-on on the Base, Base Plus and Unlimited plans — see [MCP plans and availability](https://priority-mcp.leonai.io/pricing?lang=en).
 - **Big questions don't stall.** A large result arrives page by page, with whether more remains and the way to the next page, instead of being cut off; the total is given when the read ran to the end. Long work moves to the background, and the assistant collects the answer when it is ready — instead of the conversation stalling.
-- **Files in and out.** Attaches a PDF or an image to a Priority record, previewed and then confirmed. Lists a record's files with short-lived download links, and exports data to Excel, CSV or JSON — up to two million rows.
+- **Files in and out.** Attaches a PDF or an image to a Priority record, previewed and then confirmed. Every file attached to Priority is scanned for viruses, spyware and other malware before it is attached. An infected file, or one that can't be checked, is refused. Lists a record's files with short-lived download links, and exports data to Excel, CSV or JSON — up to two million rows.
 - **Text and remarks.** Reads and writes Priority's text tabs — remarks, internal, shipping, invoicing and ordering — order lines included. Writing appends by default, and Priority's internal HTML is handled, so you read and write plain text.
 - **Procedures and reports.** Finds a procedure or a report by its Hebrew or English name, runs it step by step and returns the output: PDF, Word or HTML. Word output is parsed into tables and text.
 - **Hebrew, properly.** Hebrew search terms go to Priority unchanged. Field descriptions, currency aliases and RTL output are handled rather than approximated.
@@ -64,6 +64,7 @@ Each account's tool reference — every tool it is served, with the exact descri
 - AES-256 on managed storage; ERP credentials additionally encrypted with Fernet.
 - Tenant credentials are stored encrypted with Fernet, using a key derived with PBKDF2 at 480,000 iterations.
 - An optional per-tenant IP allowlist, off until an administrator turns it on.
+- A stored copy of your Priority tables, for faster answers, is off by default. LeonAI turns it on only after you ask for it and approve it. Without it, a recent answer can still be reused for up to an hour.
 - Every query, cache key and storage object namespaced by tenant.
 - Credentials and identifying details are masked in every log handler — passwords, API keys and tokens are never logged.
 - An audit log of every tool call. A nightly job chains its rows with SHA-256.
